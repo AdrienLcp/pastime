@@ -7,10 +7,10 @@ import {
 
 import { gameLoader } from '@/features/game-frame/game-loader'
 import { initialLocale } from '@/presentation/i18n/initial-locale'
-import { RouteFallback } from '@/presentation/route-fallback'
 
 import { LocaleRoute } from './locale-route'
 import { hubPathFor, paths, retiredPlayPath } from './navigation'
+import { HydrateSkeleton } from './page-skeleton'
 import { RootRoute } from './root-route'
 import { ErrorScreen, NotFoundPage } from './route-error'
 
@@ -50,7 +50,6 @@ export const routes: RouteObject[] = [
     Component: RootRoute,
     children: [
       {
-        Component: RouteFallback,
         loader: () => redirect(hubPathFor(initialLocale())),
         path: '/'
       },
@@ -66,7 +65,6 @@ export const routes: RouteObject[] = [
             })
           ),
           {
-            Component: RouteFallback,
             loader: ({ params }) =>
               redirect(
                 generatePath(paths.game, {
@@ -82,6 +80,6 @@ export const routes: RouteObject[] = [
       { Component: NotFoundPage, path: '*' }
     ],
     ErrorBoundary: ErrorScreen,
-    HydrateFallback: RouteFallback
+    HydrateFallback: HydrateSkeleton
   }
 ]

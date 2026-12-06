@@ -7,7 +7,8 @@ export const EN_DICTIONARY = defineDictionary({
   },
   common: {
     backToGames: 'Back to the games',
-    games: 'Games'
+    games: 'Games',
+    loading: 'Loading…'
   },
   crash: {
     prose:

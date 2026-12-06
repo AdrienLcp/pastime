@@ -25,14 +25,16 @@
       background: var(--ink)
       color: var(--paper)
 
-      &[data-pressed]:not([data-disabled])
+      &[data-pressed]:not([data-disabled]),
+      &[data-pending]
         background: var(--ink-soft)
 
     &.line
       border: var(--print-line)
       color: var(--ink)
 
-      &[data-pressed]:not([data-disabled])
+      &[data-pressed]:not([data-disabled]),
+      &[data-pending]
         background: var(--paper-sunk)
 
     &.ink[data-disabled],

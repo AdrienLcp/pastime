@@ -1,0 +1,40 @@
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  .settings-page-skeleton
+    .bone
+      @include skeleton.bone(0)
+
+    .switch-text
+      gap: 0.5lh
+      flex: 1
+
+    .switch-label-bone
+      width: 9rem
+      height: 1lh
+
+    .switch-prose-bone
+      width: min(18rem, 100%)
+      height: 0.8lh
+
+    .segmented-label-bone
+      width: 6rem
+      height: 0.8lh
+
+    .segmented-options-bone
+      width: 14rem
+      height: var(--target)
+
+    .backup-prose
+      display: grid
+      gap: 0.5lh
+
+      .bone
+        height: 0.8lh
+
+        &:last-child
+          width: 60%
+
+    .action-bone
+      width: 9rem
+      height: var(--control-height)

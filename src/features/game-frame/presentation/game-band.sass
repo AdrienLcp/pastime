@@ -29,7 +29,8 @@
         width: var(--icon-l)
         height: var(--icon-l)
 
-      &[data-pressed]
+      &[data-pressed],
+      &[data-pending]
         background: color-mix(in oklab, var(--cover-ink) 12%, var(--chapter))
 
       @media (hover: hover)

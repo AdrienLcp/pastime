@@ -94,7 +94,9 @@ and hiding the page pauses it. Another variant is picked in the tools
 (`variant-panel.tsx`), which records it as preferred and runs the loader
 again in place, as the new-game tool and the win sheet's new game do. Back
 leaves for the list of games. The retired `/:locale/:game/play`, which an
-installed app may still hold, redirects to the game.
+installed app may still hold, redirects to the game. Every wait on a page's
+chunk or its loader past a beat shows that page's skeleton (DESIGN.md,
+_Waits_).
 
 
 A puzzle is `(game, variant, seed)`: a new level's seed is 32 random bits,

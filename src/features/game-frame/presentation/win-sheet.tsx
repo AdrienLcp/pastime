@@ -1,6 +1,9 @@
 import type React from 'react'
 
-import { useReloadRouteData } from '@/infrastructure/router/navigation'
+import {
+  useIsReloadingRouteData,
+  useReloadRouteData
+} from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { NextIcon } from '@/presentation/components/icons'
 import { formatClockTime, isoDuration } from '@/presentation/format/clock-time'
@@ -85,6 +88,7 @@ export const WinSheet: React.FC<WinSheetProps> = ({ game, summary }) => {
   const translate = useTranslate()
   const moves = game.countsMoves ? summary.moves : null
   const reloadRouteData = useReloadRouteData()
+  const isReloading = useIsReloadingRouteData()
   const isNewBestTold = summary.isNewBest || moves?.isNewFewest === true
 
   return (
@@ -140,6 +144,7 @@ export const WinSheet: React.FC<WinSheetProps> = ({ game, summary }) => {
         <Button
           autoFocus
           className='next'
+          isPending={isReloading}
           onPress={reloadRouteData}
           variant='ink'
         >

@@ -1,5 +1,6 @@
 import type React from 'react'
 
+import { useIsReloadingRouteData } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import {
   HintIcon,
@@ -50,6 +51,7 @@ export const GameTools: React.FC<GameToolsProps> = ({
 }) => {
   const translate = useTranslate()
   const newLevel = useConfirmedNewLevel({ hasProgress: canUndo, onNewLevel })
+  const isReloading = useIsReloadingRouteData()
 
   return (
     <nav aria-label={translate('frame.tools.label')} className='game-tools'>
@@ -73,6 +75,7 @@ export const GameTools: React.FC<GameToolsProps> = ({
         className='tool'
         data-armed={newLevel.isArmed || undefined}
         isDisabled={isPaused}
+        isPending={isReloading}
         onPress={newLevel.press}
       >
         <NewLevelIcon aria-hidden='true' />

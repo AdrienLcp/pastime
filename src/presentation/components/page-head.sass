@@ -21,7 +21,8 @@
         width: var(--icon-l)
         height: var(--icon-l)
 
-      &[data-pressed]
+      &[data-pressed],
+      &[data-pending]
         background: var(--paper-sunk)
 
       @include focus.ring-inset

@@ -10,7 +10,8 @@ export const FR_DICTIONARY = defineDictionary({
   },
   common: {
     backToGames: 'Retour aux jeux',
-    games: 'Jeux'
+    games: 'Jeux',
+    loading: 'Chargement…'
   },
   crash: {
     prose:

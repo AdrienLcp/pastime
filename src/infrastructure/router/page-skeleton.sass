@@ -1,0 +1,9 @@
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  .page-wait,
+  .page-skeleton
+    display: grid
+
+  .page-skeleton[data-arrives-after-a-beat]
+    @include skeleton.after-a-beat

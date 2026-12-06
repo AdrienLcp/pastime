@@ -1,0 +1,14 @@
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  .legal-page-skeleton
+    .paragraph-bone
+      display: grid
+      gap: 0.5lh
+
+      .bone
+        @include skeleton.bone(0)
+        height: 0.7lh
+
+        &:last-child
+          width: 55%

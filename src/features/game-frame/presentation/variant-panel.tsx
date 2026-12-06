@@ -1,6 +1,7 @@
 import type React from 'react'
 import { Label, Radio, RadioGroup } from 'react-aria-components'
 
+import { useIsReloadingRouteData } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
 import { NextIcon } from '@/presentation/components/icons'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
@@ -43,6 +44,7 @@ export const VariantPanel: React.FC<VariantPanelProps> = ({
 }) => {
   const translate = useTranslate()
   const play = useConfirmedNewLevel({ hasProgress, onNewLevel: onPlay })
+  const isReloading = useIsReloadingRouteData()
   const hasNotes = game.variants.some((each) => each.note !== undefined)
   const panelLabel =
     Options === undefined ? game.variantChoice : 'frame.tools.settings'
@@ -84,6 +86,7 @@ export const VariantPanel: React.FC<VariantPanelProps> = ({
         <Button
           className='choice-action'
           data-armed={play.isArmed || undefined}
+          isPending={isReloading}
           onPress={play.press}
           variant='ink'
         >

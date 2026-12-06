@@ -1,6 +1,7 @@
 import type React from 'react'
 
 import {
+  useIsReloadingRouteData,
   useReloadRouteData,
   useRouteData
 } from '@/infrastructure/router/navigation'
@@ -21,6 +22,7 @@ const useGameData = () => useRouteData<GameLoaderData>()
 const PrintFailed: React.FC<{ game: GameDefinition }> = ({ game }) => {
   const translate = useTranslate()
   const reloadRouteData = useReloadRouteData()
+  const isReloading = useIsReloadingRouteData()
 
   return (
     <Main
@@ -30,7 +32,7 @@ const PrintFailed: React.FC<{ game: GameDefinition }> = ({ game }) => {
       <DocumentTitle>{`${translate('frame.failed.title')} — ${translate('app.name')}`}</DocumentTitle>
       <h1>{translate('frame.failed.title')}</h1>
       <p>{translate('frame.failed.prose')}</p>
-      <Button onPress={reloadRouteData} variant='ink'>
+      <Button isPending={isReloading} onPress={reloadRouteData} variant='ink'>
         {translate('frame.failed.retry')}
       </Button>
     </Main>

@@ -22,7 +22,8 @@
       color: var(--cover-ink)
       text-decoration: none
 
-      &[data-pressed]
+      &[data-pressed],
+      &[data-pending]
         background: color-mix(in oklab, var(--cover-ink) 10%, var(--chapter))
 
       @media (hover: hover)

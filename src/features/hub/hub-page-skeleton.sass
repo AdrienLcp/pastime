@@ -1,0 +1,28 @@
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  .hub-page-skeleton
+    .settings-link .bone
+      @include skeleton.bone(0)
+      width: var(--icon-tool)
+      height: var(--icon-tool)
+
+    .cover-rule
+      display: grid
+      gap: 0.4lh
+
+      .bone
+        @include skeleton.bone(0)
+        height: 0.6lh
+
+        &:last-child
+          width: 70%
+
+    .cover-glyph
+      display: grid
+      place-items: center
+
+      .bone
+        @include skeleton.bone(50%)
+        width: 70%
+        aspect-ratio: 1
