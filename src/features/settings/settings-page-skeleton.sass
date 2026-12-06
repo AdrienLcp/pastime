@@ -2,39 +2,31 @@
 
 @layer components
   .settings-page-skeleton
-    .bone
-      @include skeleton.bone(0)
-
     .switch-text
-      gap: 0.5lh
       flex: 1
 
     .switch-label-bone
-      width: 9rem
-      height: 1lh
+      @include skeleton.line(9rem)
 
     .switch-prose-bone
-      width: min(18rem, 100%)
-      height: 0.8lh
+      @include skeleton.line(18rem)
 
     .segmented-label-bone
-      width: 6rem
-      height: 0.8lh
+      @include skeleton.line(6rem)
 
     .segmented-options-bone
+      @include skeleton.bone
       width: 14rem
       height: var(--target)
 
     .backup-prose
       display: grid
-      gap: 0.5lh
 
       .bone
-        height: 0.8lh
+        @include skeleton.line
 
         &:last-child
           width: 60%
 
     .action-bone
-      width: 9rem
-      height: var(--control-height)
+      @include skeleton.control(9rem, 0)

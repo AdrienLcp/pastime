@@ -73,7 +73,7 @@ export const HydrateSkeleton: React.FC = () => {
   const { pathname } = useLocation()
 
   return (
-    <ViewTransition default='none' exit='auto'>
+    <ViewTransition default='none' exit='fade-leave'>
       <AppShell>
         <PageSkeleton arrivesAfterABeat path={pathname} />
       </AppShell>

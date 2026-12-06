@@ -4,19 +4,19 @@
 @layer components
   .game-page-skeleton
     .band-back .bone
-      @include skeleton.bone(0)
+      @include skeleton.bone
       width: var(--icon-l)
       height: var(--icon-l)
 
     .band-end .bone
-      @include skeleton.bone(0)
+      @include skeleton.bone
       width: 6rem
       height: var(--icon-l)
 
     // A grid is a square sheet as wide as the page; a table or a tree takes
     // the height the page leaves it, as its board does.
     .board-bone
-      @include skeleton.bone(0)
+      @include skeleton.bone
       width: 100%
       aspect-ratio: 1
 
@@ -29,15 +29,12 @@
       cursor: default
 
       .tool-icon
-        @include skeleton.bone(0)
+        @include skeleton.bone
         width: var(--icon-tool)
         height: var(--icon-tool)
 
       .tool-label
-        @include skeleton.bone(0)
-        width: 60%
-        height: 0.6lh
-        margin-top: 0.2lh
+        @include skeleton.line(60%)
 
     @include layout.spread
       .band-back .bone
@@ -58,4 +55,3 @@
 
       .tool .tool-label
         width: 8rem
-        margin-top: 0

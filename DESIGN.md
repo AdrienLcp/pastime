@@ -495,13 +495,17 @@ A page's chunk, a puzzle being printed and a new game pressed all wait on
 the router, and every such wait draws the page to come as its skeleton:
 `<page>-skeleton.tsx` beside each page, built from the page's own classes
 (the band in its chapter ink and its name, the board as one block, the tools
-as blocks; the hub's covers by name), each block a
-`skeleton.bone` from `@adrienlcp/styles` sweeping its sheen.
-`infrastructure/router/page-skeleton.tsx` picks it by address. Under a beat
-(250 ms) nothing new shows: the page being left stays up and the press shows
-it pending (`data-pending` on a link, react-aria's `isPending` on a button,
-both drawn as pressed). Past it, the skeleton cross-fades in through the root
-route's view transition, and the loaded page cross-fades into the same boxes.
+as blocks; the hub's covers by name), each block a `skeleton.bone`, a text
+line a `skeleton.line` and a press a `skeleton.control` from
+`@adrienlcp/styles/skeleton`, square (`--bone-radius: 0`) like every printed
+box, sweeping its sheen. `infrastructure/router/page-skeleton.tsx` picks it by
+address for `NavigationStage` from `@adrienlcp/react-router`, a reload of the
+page's data included. Under a beat (`--transition-base`) nothing new shows:
+the page being left stays up and the press shows it pending (`data-pending`,
+set on a link by `AriaRouterProvider`, react-aria's `isPending` on a button,
+both drawn as pressed). Past it, the skeleton fades in over the page and the
+loaded page over the skeleton, in the same boxes (`fade-reveal` over
+`fade-leave`, `skeleton.view-transitions`).
 A cold load fades the skeleton in a beat late on the bare page
 (`skeleton.after-a-beat`), then cross-fades into the app. A visually hidden
 `WaitingStatus` says the wait to a screen reader.

@@ -3,17 +3,15 @@
 @layer components
   .hub-page-skeleton
     .settings-link .bone
-      @include skeleton.bone(0)
+      @include skeleton.bone
       width: var(--icon-tool)
       height: var(--icon-tool)
 
     .cover-rule
       display: grid
-      gap: 0.4lh
 
       .bone
-        @include skeleton.bone(0)
-        height: 0.6lh
+        @include skeleton.line
 
         &:last-child
           width: 70%

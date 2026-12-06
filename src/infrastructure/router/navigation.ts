@@ -5,7 +5,6 @@ import {
   useLoaderData,
   useLocation,
   useNavigate,
-  useNavigation,
   useParams,
   useRevalidator,
   useRouteError
@@ -95,17 +94,6 @@ export const useReloadRouteData = (): (() => void) => {
 /** Whether the page's loader is running again: a new puzzle on its way. */
 export const useIsReloadingRouteData = (): boolean =>
   useRevalidator().state === 'loading'
-
-/**
- * The address the router is opening, `null` while nothing is on its way: the
- * page a link leads to, or this one while its loader runs again.
- */
-export const usePendingPath = (): string | null => {
-  const navigation = useNavigation()
-  const { pathname } = useLocation()
-  const isReloading = useIsReloadingRouteData()
-  return navigation.location?.pathname ?? (isReloading ? pathname : null)
-}
 
 /** What broke, in one line: shown to the player so it can be reported. */
 export const useRouteFailure = (): string => {
