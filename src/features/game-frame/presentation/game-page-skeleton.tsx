@@ -1,26 +1,34 @@
 import type React from 'react'
 
+import { TextBone } from '@/presentation/components/text-bone'
+import { formatClockTime } from '@/presentation/format/clock-time'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { findGame } from '../game-registry'
 
 import './game-band.sass'
+import './game-clock.sass'
 import './game-page-skeleton.sass'
 import './game-tools.sass'
+import './hint-note.sass'
 import './play-session.sass'
-
-/** The four tools of `GameTools`, in its order. */
-const TOOLS = ['undo', 'hint', 'new-level', 'variant'] as const
 
 /**
  * A game's page while its chunk loads or its puzzle is printed: the band under
- * its name, the board as one block, the tools drawn without their labels.
+ * its name with the clock's place, the board as one block, the tools. The
+ * score and a game's own options come with its chunk, so they are not drawn:
+ * the last tool keeps its icon alone, its label unknown yet.
  */
 export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
   const translate = useTranslate()
   const game = findGame(gameId)
   if (game === null) return null
   const isGrid = game.variants.some((variant) => variant.gridSize !== undefined)
+  const labels = [
+    'frame.tools.undo',
+    'frame.tools.hint',
+    game.newLevelLabel ?? 'frame.tools.newLevel'
+  ] as const
 
   return (
     <div
@@ -29,12 +37,23 @@ export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
     >
       <div className='game-band'>
         <span className='band-back'>
-          <span className='bone' />
+          <span className='bone icon-bone' />
+          <span className='band-back-label'>
+            <TextBone>{translate('common.games')}</TextBone>
+          </span>
         </span>
         <p className='band-title'>{translate(game.name)}</p>
         <p className='band-rule'>{translate(game.rule)}</p>
         <div className='band-end'>
-          <span className='bone' />
+          <div className='game-clock'>
+            <span className='clock-label'>{translate('frame.clock')}</span>
+            <span className='clock-face'>
+              <TextBone>{formatClockTime(0)}</TextBone>
+            </span>
+            <span className='clock-toggle'>
+              <span className='bone icon-bone' />
+            </span>
+          </div>
         </div>
       </div>
       <div className='stage-wrap'>
@@ -44,15 +63,19 @@ export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
             data-fills-height={!isGrid || undefined}
           />
         </div>
+        <div className='hint-note-slot' />
       </div>
       <div className='play-panel'>
         <div className='game-tools'>
-          {TOOLS.map((tool) => (
-            <div className='tool' data-disabled key={tool}>
+          {labels.map((label) => (
+            <div className='tool' data-disabled key={label}>
               <span className='bone tool-icon' />
-              <span className='bone tool-label' />
+              <TextBone>{translate(label)}</TextBone>
             </div>
           ))}
+          <div className='tool' data-disabled>
+            <span className='bone tool-icon' />
+          </div>
         </div>
       </div>
     </div>

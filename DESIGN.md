@@ -493,14 +493,20 @@ the PNGs. SVG files carry hex: librsvg does not read `oklch()`.
 
 A page's chunk, a puzzle being printed and a new game pressed all wait on
 the router, and every such wait draws the page to come as its skeleton:
-`<page>-skeleton.tsx` beside each page, built from the page's own classes
-(the band in its chapter ink and its name, the board as one block, the tools
-as blocks; the hub's covers by name), each block a `skeleton.bone`, a text
-line a `skeleton.line` and a press a `skeleton.control` from
-`@adrienlcp/styles/skeleton`, square (`--bone-radius: 0`) like every printed
+`<page>-skeleton.tsx` beside each page, built from the page's own classes,
+drawing only blocks the page will have: the band in its chapter ink and its
+name with the clock's place, the board as one block, the tools; the hub's
+covers by name. Every word the page already knows — a rule, a setting's
+sentence, the legal notice, a cover's record read from the device — is laid
+in the page's type as a `TextBone`, a `skeleton.bone` on each line it takes,
+so every line's block lands where and as wide as the line will; what only the
+page's chunk knows (a game's score, its options) is not drawn. Each block is
+from `@adrienlcp/styles/skeleton`, square (`--bone-radius: 0`) like every printed
 box, sweeping its sheen. `infrastructure/router/page-skeleton.tsx` picks it by
 address for `NavigationStage` from `@adrienlcp/react-router`, a reload of the
-page's data included. Under a beat (`--transition-base`) nothing new shows:
+page's data included; an address with no page (no language, no such game)
+gets no skeleton but the wait in words, `common.loading` in soft ink where the
+page will stand. Under a beat (`--transition-base`) nothing new shows:
 the page being left stays up and the press shows it pending (`data-pending`,
 set on a link by `AriaRouterProvider`, react-aria's `isPending` on a button,
 both drawn as pressed). Past it, the skeleton fades in over the page and the

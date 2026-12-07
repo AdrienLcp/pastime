@@ -7,20 +7,9 @@
       width: var(--icon-tool)
       height: var(--icon-tool)
 
-    .cover-rule
-      display: grid
-
-      .bone
-        @include skeleton.line
-
-        &:last-child
-          width: 70%
-
-    .cover-glyph
-      display: grid
-      place-items: center
-
-      .bone
-        @include skeleton.bone(50%)
-        width: 70%
-        aspect-ratio: 1
+    // The mark's own square, wherever the cover's layout puts it.
+    .cover-glyph .bone
+      @include skeleton.bone
+      display: block
+      width: 100%
+      height: 100%

@@ -2,31 +2,11 @@
 
 @layer components
   .settings-page-skeleton
-    .switch-text
-      flex: 1
+    .segmented-option
+      cursor: default
 
-    .switch-label-bone
-      @include skeleton.line(9rem)
-
-    .switch-prose-bone
-      @include skeleton.line(18rem)
-
-    .segmented-label-bone
-      @include skeleton.line(6rem)
-
-    .segmented-options-bone
+    .action-icon-bone
       @include skeleton.bone
-      width: 14rem
-      height: var(--target)
-
-    .backup-prose
-      display: grid
-
-      .bone
-        @include skeleton.line
-
-        &:last-child
-          width: 60%
-
-    .action-bone
-      @include skeleton.control(9rem, 0)
+      flex: none
+      width: 1.15em
+      height: 1.15em

@@ -1,0 +1,14 @@
+@use '@adrienlcp/styles/skeleton'
+
+@layer components
+  // The glyphs are hidden by their fill, never their colour: the bone's tint
+  // is mixed from the ink around it.
+  .text-bone
+    @include skeleton.bone
+    -webkit-text-fill-color: transparent
+    -webkit-box-decoration-break: clone
+    box-decoration-break: clone
+
+    &,
+    *
+      text-decoration-color: transparent

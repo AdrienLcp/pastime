@@ -1,14 +1,20 @@
 import type React from 'react'
 
-import { GAMES } from '@/features/game-frame/game-registry'
+import { TextBone } from '@/presentation/components/text-bone'
+import { formatClockTime } from '@/presentation/format/clock-time'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
+
+import { readChapters } from './chapter-entries'
 
 import './chapter-covers.sass'
 import './hub-page.sass'
 import './hub-page-skeleton.sass'
 import './masthead.sass'
 
-/** The front page while its chunk loads: the masthead and every cover, by name. */
+/**
+ * The front page while its chunk loads: the masthead and every cover, by
+ * name, its rule and its record laid as bones in their own words.
+ */
 export const HubPageSkeleton: React.FC = () => {
   const translate = useTranslate()
 
@@ -31,7 +37,7 @@ export const HubPageSkeleton: React.FC = () => {
         <div className='masthead-rule' />
       </div>
       <ul className='chapter-covers'>
-        {GAMES.map((game) => (
+        {readChapters().map(({ bestMs, game, solved }) => (
           <li key={game.id}>
             <div
               className='chapter-cover'
@@ -39,9 +45,18 @@ export const HubPageSkeleton: React.FC = () => {
             >
               <span className='cover-title'>{translate(game.name)}</span>
               <span className='cover-rule'>
-                <span className='bone' />
-                <span className='bone' />
+                <TextBone>{translate(game.rule)}</TextBone>
               </span>
+              {bestMs !== null && (
+                <span className='cover-meta'>
+                  <TextBone>
+                    {translate('hub.coverMeta', {
+                      best: formatClockTime(bestMs),
+                      count: solved
+                    })}
+                  </TextBone>
+                </span>
+              )}
               <span className='cover-glyph'>
                 <span className='bone' />
               </span>

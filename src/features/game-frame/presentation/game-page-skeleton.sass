@@ -3,14 +3,9 @@
 
 @layer components
   .game-page-skeleton
-    .band-back .bone
+    .icon-bone
       @include skeleton.bone
       width: var(--icon-l)
-      height: var(--icon-l)
-
-    .band-end .bone
-      @include skeleton.bone
-      width: 6rem
       height: var(--icon-l)
 
     // A grid is a square sheet as wide as the page; a table or a tree takes
@@ -33,18 +28,7 @@
         width: var(--icon-tool)
         height: var(--icon-tool)
 
-      .tool-label
-        @include skeleton.line(60%)
-
     @include layout.spread
-      .band-back .bone
-        width: 6rem
-        height: 1lh
-
-      .band-end .bone
-        width: 8rem
-        height: 2.5rem
-
       .board-bone
         align-self: center
         width: min(100cqw, 100cqh)
@@ -52,6 +36,3 @@
         &[data-fills-height]
           align-self: stretch
           width: auto
-
-      .tool .tool-label
-        width: 8rem
