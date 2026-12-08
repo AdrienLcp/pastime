@@ -8,6 +8,7 @@ export const colorDotsDefinition = {
   defaultVariantId: 'hard',
   Glyph: ColorDotsGlyph,
   id: 'color-dots',
+  keepsScore: false,
   load: async () => (await import('./color-dots-module')).colorDotsModule,
   name: 'games.colorDots.name',
   rule: 'games.colorDots.rule',

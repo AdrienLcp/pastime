@@ -8,17 +8,19 @@
       width: var(--icon-l)
       height: var(--icon-l)
 
-    // A grid is a square sheet as wide as the page; a table or a tree takes
-    // the height the page leaves it, as its board does.
+    // A table or a tree takes the height the page leaves it, as its board
+    // does; a grid's sheet is drawn by its game, in the board's own boxes.
     .board-bone
       @include skeleton.bone
+      flex: 1
       width: 100%
-      aspect-ratio: 1
+      min-height: 15rem
 
-      &[data-fills-height]
-        flex: 1
-        min-height: 15rem
-        aspect-ratio: auto
+    .sheet-bone
+      @include skeleton.bone
+      display: block
+      width: 100%
+      height: 100%
 
     .tool
       cursor: default
@@ -30,9 +32,5 @@
 
     @include layout.spread
       .board-bone
-        align-self: center
-        width: min(100cqw, 100cqh)
-
-        &[data-fills-height]
-          align-self: stretch
-          width: auto
+        align-self: stretch
+        width: auto

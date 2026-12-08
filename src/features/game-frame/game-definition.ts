@@ -38,6 +38,13 @@ export type GameDefinition = {
   readonly newLevelLabel?: PlainTranslationKey
   /** Whether the win screen prints the moves: a card game's, not a grid's. */
   readonly countsMoves: boolean
+  /** Whether the band prints points beside the clock: its engine keeps a score. */
+  readonly keepsScore: boolean
+  /**
+   * The board's shape while its chunk loads, in the board's own classes; a
+   * board that takes the height the page leaves it is drawn as one block.
+   */
+  readonly BoardSkeleton?: React.FC
   /** The chapter's mark, on its cover. */
   readonly Glyph: React.FC
   readonly load: () => Promise<SealedGameModule>

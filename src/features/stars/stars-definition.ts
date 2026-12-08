@@ -1,13 +1,16 @@
 import type { GameDefinition } from '@/features/game-frame/game-definition'
 
+import { StarsBoardSkeleton } from './presentation/stars-board-skeleton'
 import { StarsGlyph } from './presentation/stars-glyph'
 
 export const starsDefinition = {
+  BoardSkeleton: StarsBoardSkeleton,
   chapterInk: '--chapter-stars',
   countsMoves: false,
   defaultVariantId: '11',
   Glyph: StarsGlyph,
   id: 'stars',
+  keepsScore: false,
   load: async () => (await import('./stars-module')).starsModule,
   name: 'games.stars.name',
   rule: 'games.stars.rule',

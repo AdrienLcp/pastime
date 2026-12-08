@@ -8,6 +8,7 @@ export const solitaireDefinition = {
   defaultVariantId: 'winnable',
   Glyph: SolitaireGlyph,
   id: 'solitaire',
+  keepsScore: true,
   load: async () => (await import('./solitaire-module')).solitaireModule,
   name: 'games.solitaire.name',
   newLevelLabel: 'games.solitaire.newDeal',

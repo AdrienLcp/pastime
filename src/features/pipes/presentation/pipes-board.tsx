@@ -16,6 +16,7 @@ import { currentTilesOf, waterDepthsOf } from '../engine/pipes-network'
 import type { PipesMove, PipesState } from '../engine/pipes-state'
 import { PipeTile } from './pipe-tile'
 import { FRAME_MARGIN, TILE_UNITS, tileLinesOf } from './pipes-drawing'
+import { DIRECTION_KEYS, FIRST_DIRECTION } from './turn-direction-words'
 import {
   otherWayOf,
   type TurnDirection,
@@ -32,11 +33,6 @@ const SIDE_KEYS = {
   4: 'games.pipes.sides.south',
   8: 'games.pipes.sides.west'
 } as const satisfies Record<Side, string>
-
-const DIRECTION_KEYS = {
-  back: 'games.pipes.direction.back',
-  clockwise: 'games.pipes.direction.clockwise'
-} as const satisfies Record<TurnDirection, string>
 
 const ARROW_STEPS = {
   ArrowDown: { columns: 0, rows: 1 },
@@ -62,7 +58,7 @@ export const PipesBoard: React.FC<
   BoardProps<PipesState, PipesMove, PipesHint>
 > = ({ hint, isLocked, onMove, state }) => {
   const translate = useTranslate()
-  const [direction, setDirection] = useState<TurnDirection>('clockwise')
+  const [direction, setDirection] = useState<TurnDirection>(FIRST_DIRECTION)
   const [focusedTile, setFocusedTile] = useState(0)
   const { level } = state
   const { size } = level

@@ -8,6 +8,7 @@ import { findGame } from '../game-registry'
 
 import './game-band.sass'
 import './game-clock.sass'
+import './game-score.sass'
 import './game-page-skeleton.sass'
 import './game-tools.sass'
 import './hint-note.sass'
@@ -15,15 +16,14 @@ import './play-session.sass'
 
 /**
  * A game's page while its chunk loads or its puzzle is printed: the band under
- * its name with the clock's place, the board as one block, the tools. The
- * score and a game's own options come with its chunk, so they are not drawn:
- * the last tool keeps its icon alone, its label unknown yet.
+ * its name with the score's and the clock's places, the board as its game
+ * draws it, the tools. A game's own options come with its chunk, so the last
+ * tool keeps its icon alone, its label unknown yet.
  */
 export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
   const translate = useTranslate()
   const game = findGame(gameId)
   if (game === null) return null
-  const isGrid = game.variants.some((variant) => variant.gridSize !== undefined)
   const labels = [
     'frame.tools.undo',
     'frame.tools.hint',
@@ -45,6 +45,21 @@ export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
         <p className='band-title'>{translate(game.name)}</p>
         <p className='band-rule'>{translate(game.rule)}</p>
         <div className='band-end'>
+          {game.keepsScore && (
+            <p className='game-score'>
+              <span className='score-label'>
+                {translate('frame.score.label')}{' '}
+              </span>
+              <span className='score-face'>
+                <TextBone>
+                  {translate('frame.score.points', { points: 0 })}
+                </TextBone>
+              </span>
+              <span className='score-unit'>
+                <TextBone>{translate('frame.score.unit')}</TextBone>
+              </span>
+            </p>
+          )}
           <div className='game-clock'>
             <span className='clock-label'>{translate('frame.clock')}</span>
             <span className='clock-face'>
@@ -58,10 +73,11 @@ export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
       </div>
       <div className='stage-wrap'>
         <div className='board-area'>
-          <div
-            className='board-bone'
-            data-fills-height={!isGrid || undefined}
-          />
+          {game.BoardSkeleton === undefined ? (
+            <div className='board-bone' data-fills-height />
+          ) : (
+            <game.BoardSkeleton />
+          )}
         </div>
         <div className='hint-note-slot' />
       </div>

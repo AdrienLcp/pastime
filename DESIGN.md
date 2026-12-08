@@ -495,12 +495,15 @@ A page's chunk, a puzzle being printed and a new game pressed all wait on
 the router, and every such wait draws the page to come as its skeleton:
 `<page>-skeleton.tsx` beside each page, built from the page's own classes,
 drawing only blocks the page will have: the band in its chapter ink and its
-name with the clock's place, the board as one block, the tools; the hub's
+name with the clock's place (and the score's, for a game whose engine keeps
+one), the board as one block — a grid's sheet and its status line drawn by
+its game, in the board's own classes (`BoardSkeleton`) — the tools; the hub's
 covers by name. Every word the page already knows — a rule, a setting's
 sentence, the legal notice, a cover's record read from the device — is laid
 in the page's type as a `TextBone`, a `skeleton.bone` on each line it takes,
 so every line's block lands where and as wide as the line will; what only the
-page's chunk knows (a game's score, its options) is not drawn. Each block is
+page's chunk knows (a game's options, a level's counts) is not drawn, its
+line kept so nothing below it moves. Each block is
 from `@adrienlcp/styles/skeleton`, square (`--bone-radius: 0`) like every printed
 box, sweeping its sheen. `infrastructure/router/page-skeleton.tsx` picks it by
 address for `NavigationStage` from `@adrienlcp/react-router`, a reload of the

@@ -1,13 +1,16 @@
 import type { GameDefinition } from '@/features/game-frame/game-definition'
 
+import { PipesBoardSkeleton } from './presentation/pipes-board-skeleton'
 import { PipesGlyph } from './presentation/pipes-glyph'
 
 export const pipesDefinition = {
+  BoardSkeleton: PipesBoardSkeleton,
   chapterInk: '--chapter-pipes',
   countsMoves: false,
   defaultVariantId: '9',
   Glyph: PipesGlyph,
   id: 'pipes',
+  keepsScore: false,
   load: async () => (await import('./pipes-module')).pipesModule,
   name: 'games.pipes.name',
   rule: 'games.pipes.rule',
