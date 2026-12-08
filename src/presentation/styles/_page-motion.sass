@@ -1,0 +1,93 @@
+// Side-effect: how a page arrives and leaves beyond the skeleton's
+// cross-fade, loaded once from globals.sass. The reduced-motion sheet of
+// @adrienlcp/styles stops every one of these: the page still swaps, unmoved.
+
+// A chapter's cover growing into its game's band, and the band folding back
+// into it, at the pace of a piece moved and above the pages changing around
+// it. Both pictures keep their proportions, pinned at the corner they grow
+// from, and the travelling box clips them: stretched, a cover becoming a band
+// reads as a smear rather than the same paper.
+::view-transition-group(.travelling)
+  animation-duration: var(--transition-slow, 0s)
+  z-index: 2
+
+::view-transition-image-pair(.travelling)
+  overflow: clip
+
+::view-transition-old(.travelling),
+::view-transition-new(.travelling)
+  animation-duration: var(--transition-slow, 0s)
+  block-size: 100%
+  object-fit: cover
+  object-position: left top
+
+// The two pictures cross in the first half of the trip and the box lands as
+// the new one alone: kept to the end, the old ink tints the box it has
+// become, and a new picture still fading in leaves the box see-through.
+::view-transition-old(.travelling),
+::view-transition-new(.travelling)
+  animation-duration: calc(var(--transition-slow, 0s) * 0.5)
+
+// A circle grows its area with the square of its radius: eased in and out,
+// the edge is seen travelling rather than covering the screen at once.
+$circle-ease: cubic-bezier(0.55, 0, 0.35, 1)
+
+// A page off the hub — the settings, the legal notice — opens as a circle
+// from the link pressed and closes back into it, over the page under it.
+// `--press-x` and `--press-y` are that point in the page's own box
+// (`press-origin.ts`); unset, it is the corner the settings link stands in.
+// A page is printed on the booklet's paper rather than on its own, so the
+// circle carries the paper with it, and the page it opens over stays whole
+// until covered rather than fading under it (`data-page-opens`).
+::view-transition-new(.open-from-press)
+  animation: open-from-press var(--transition-slow, 0s) $circle-ease both
+  background: var(--paper)
+
+html[data-page-opens]::view-transition-old(.fade-leave)
+  animation: none
+
+::view-transition-group(.close-to-press)
+  z-index: 1
+
+::view-transition-old(.close-to-press)
+  animation: close-to-press var(--transition-slow, 0s) $circle-ease both
+  background: var(--paper)
+
+@keyframes open-from-press
+  from
+    clip-path: circle(0 at var(--press-x, 100%) var(--press-y, 0%))
+  to
+    clip-path: circle(150vmax at var(--press-x, 100%) var(--press-y, 0%))
+
+@keyframes close-to-press
+  from
+    clip-path: circle(150vmax at var(--press-x, 100%) var(--press-y, 0%))
+  to
+    clip-path: circle(0 at var(--press-x, 100%) var(--press-y, 0%))
+
+// A new puzzle tears the played sheet off the pad: it falls away tilting,
+// gathering speed, and the fresh one is already there under it. The band is
+// not on the sheet: it travels to itself and stays put.
+::view-transition-group(.sheet-torn)
+  z-index: 1
+
+::view-transition-old(.sheet-torn)
+  animation: sheet-torn calc(var(--transition-base, 0s) * 1.5) cubic-bezier(0.55, 0, 0.8, 0.4) both
+  transform-origin: right top
+
+::view-transition-new(.sheet-under)
+  animation: none
+
+@keyframes sheet-torn
+  to
+    opacity: 0
+    rotate: -9deg
+    translate: -6% 45%
+
+// The theme switched: the other scheme opens over the whole screen as a circle
+// from the tab pressed (`theme-switch.tsx`), the old one held still under it.
+html[data-theme-turns]::view-transition-old(root)
+  animation: none
+
+html[data-theme-turns]::view-transition-new(root)
+  animation: open-from-press var(--transition-slow, 0s) $circle-ease both

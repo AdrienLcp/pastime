@@ -2,6 +2,7 @@ import type React from 'react'
 
 import { BackIcon } from './icons'
 import { Link } from './link'
+import { closesToPress } from './press-origin'
 
 import './page-head.sass'
 
@@ -19,7 +20,12 @@ export const PageHead: React.FC<PageHeadProps> = ({
   title
 }) => (
   <header className='page-head'>
-    <Link aria-label={backLabel} className='page-back' href={backHref}>
+    <Link
+      aria-label={backLabel}
+      className='page-back'
+      href={backHref}
+      onPress={({ target }) => closesToPress(target)}
+    >
       <BackIcon aria-hidden='true' />
     </Link>
     <h1 className='page-title'>{title}</h1>

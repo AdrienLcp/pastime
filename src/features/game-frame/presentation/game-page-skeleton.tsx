@@ -5,6 +5,7 @@ import { formatClockTime } from '@/presentation/format/clock-time'
 import { useTranslate } from '@/presentation/i18n/i18n-provider'
 
 import { findGame } from '../game-registry'
+import { Travelling } from './travelling'
 
 import './game-band.sass'
 import './game-clock.sass'
@@ -35,42 +36,46 @@ export const GamePageSkeleton: React.FC<{ gameId: string }> = ({ gameId }) => {
       className='play-session game-page-skeleton'
       style={{ '--chapter': `var(${game.chapterInk})` }}
     >
-      <div className='game-band'>
-        <span className='band-back'>
-          <span className='bone icon-bone' />
-          <span className='band-back-label'>
-            <TextBone>{translate('common.games')}</TextBone>
+      <Travelling gameId={gameId} part='cover'>
+        <div className='game-band'>
+          <span className='band-back'>
+            <span className='bone icon-bone' />
+            <span className='band-back-label'>
+              <TextBone>{translate('common.games')}</TextBone>
+            </span>
           </span>
-        </span>
-        <p className='band-title'>{translate(game.name)}</p>
-        <p className='band-rule'>{translate(game.rule)}</p>
-        <div className='band-end'>
-          {game.keepsScore && (
-            <p className='game-score'>
-              <span className='score-label'>
-                {translate('frame.score.label')}{' '}
+          <Travelling gameId={gameId} part='name'>
+            <p className='band-title'>{translate(game.name)}</p>
+          </Travelling>
+          <p className='band-rule'>{translate(game.rule)}</p>
+          <div className='band-end'>
+            {game.keepsScore && (
+              <p className='game-score'>
+                <span className='score-label'>
+                  {translate('frame.score.label')}{' '}
+                </span>
+                <span className='score-face'>
+                  <TextBone>
+                    {translate('frame.score.points', { points: 0 })}
+                  </TextBone>
+                </span>
+                <span className='score-unit'>
+                  <TextBone>{translate('frame.score.unit')}</TextBone>
+                </span>
+              </p>
+            )}
+            <div className='game-clock'>
+              <span className='clock-label'>{translate('frame.clock')}</span>
+              <span className='clock-face'>
+                <TextBone>{formatClockTime(0)}</TextBone>
               </span>
-              <span className='score-face'>
-                <TextBone>
-                  {translate('frame.score.points', { points: 0 })}
-                </TextBone>
+              <span className='clock-toggle'>
+                <span className='bone icon-bone' />
               </span>
-              <span className='score-unit'>
-                <TextBone>{translate('frame.score.unit')}</TextBone>
-              </span>
-            </p>
-          )}
-          <div className='game-clock'>
-            <span className='clock-label'>{translate('frame.clock')}</span>
-            <span className='clock-face'>
-              <TextBone>{formatClockTime(0)}</TextBone>
-            </span>
-            <span className='clock-toggle'>
-              <span className='bone icon-bone' />
-            </span>
+            </div>
           </div>
         </div>
-      </div>
+      </Travelling>
       <div className='stage-wrap'>
         <div className='board-area'>
           {game.BoardSkeleton === undefined ? (

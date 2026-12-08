@@ -519,6 +519,27 @@ A cold load fades the skeleton in a beat late on the bare page
 (`skeleton.after-a-beat`), then cross-fades into the app. A visually hidden
 `WaitingStatus` says the wait to a screen reader.
 
+### Between pages
+
+A change of page says where it goes (`_page-motion.sass`):
+
+- **A cover becomes its game's band.** The cover pressed on the hub grows
+  into the band across the top of the game (the cover page beside the board
+  on a spread), its name flying to the band's name; the way back folds the
+  band into its cover. Both are named by `Travelling`
+  (`game-frame/presentation/travelling.tsx`), the skeletons' boxes too, so the
+  cover lands on the page's skeleton when the puzzle is still being printed.
+- **A page off the hub opens from where it was asked for.** The settings
+  and the legal notice grow as a circle of paper from the link pressed (the
+  gear, the colophon's link) and close back into it, over a hub held still
+  (`press-origin.ts`, `useStageMotion` in `root-route.tsx`).
+- **A new puzzle tears the played sheet off the pad.** It falls away tilting
+  and the fresh one is under it; the band stays put.
+- **The theme opens from its tab.** The other scheme grows over the screen as
+  a circle from the tab picked (`theme-switch.tsx`).
+
+Under reduced motion every one of them swaps in place.
+
 ## Do's and Don'ts
 
 ### Do:

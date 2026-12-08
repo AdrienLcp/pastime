@@ -1,12 +1,24 @@
-import { AriaRouterProvider, NavigationStage } from '@adrienlcp/react-router'
+import {
+  AriaRouterProvider,
+  NavigationStage,
+  useSlowNavigation
+} from '@adrienlcp/react-router'
 import type React from 'react'
-import { useEffect, useRef, ViewTransition } from 'react'
-import { Outlet, ScrollRestoration, useLocation } from 'react-router'
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  ViewTransition
+} from 'react'
+import { matchPath, Outlet, ScrollRestoration, useLocation } from 'react-router'
 
 import { AppShell } from '@/presentation/app-shell'
 import { focusMain } from '@/presentation/components/main'
+import { pageOpensNoLonger } from '@/presentation/components/press-origin'
 import { DocumentCanonical } from '@/presentation/head/document-canonical'
 
+import { paths } from './navigation'
 import { PageSkeleton } from './page-skeleton'
 
 /**
@@ -28,8 +40,47 @@ const useFocusMainOnNavigation = (): void => {
   }, [pathname])
 }
 
+const isPageOffTheHub = (pathname: string): boolean =>
+  [paths.legal, paths.settings].some(
+    (path) => matchPath(path, pathname) !== null
+  )
+
+/**
+ * How the page on the stage arrives and will leave. A page off the hub opens
+ * as a circle from the link pressed and closes back into it — its skeleton
+ * too, which the page then fades in over rather than opening a second time.
+ * Every other page cross-fades, a chapter's cover travelling on its own
+ * (`Travelling`).
+ */
+const useStageMotion = (): { enter: string; exit: string } => {
+  const { pathname } = useLocation()
+  const slow = useSlowNavigation({ withReload: true })
+  const [waitedFor, setWaitedFor] = useState<string | null>(null)
+
+  if (slow !== null && waitedFor !== slow.pathname) {
+    setWaitedFor(slow.pathname)
+  } else if (slow === null && waitedFor !== null && waitedFor !== pathname) {
+    setWaitedFor(null)
+  }
+
+  const shown = slow?.pathname ?? pathname
+  const isOffTheHub = isPageOffTheHub(shown)
+  const landsOnItsSkeleton = slow === null && waitedFor === pathname
+
+  useLayoutEffect(() => {
+    if (!isOffTheHub) pageOpensNoLonger()
+  }, [isOffTheHub])
+
+  return {
+    enter:
+      isOffTheHub && !landsOnItsSkeleton ? 'open-from-press' : 'fade-reveal',
+    exit: isOffTheHub && slow === null ? 'close-to-press' : 'fade-leave'
+  }
+}
+
 export const RootRoute: React.FC = () => {
   useFocusMainOnNavigation()
+  const { enter, exit } = useStageMotion()
 
   return (
     <AriaRouterProvider>
@@ -37,6 +88,8 @@ export const RootRoute: React.FC = () => {
       <ViewTransition default='none' enter='fade-reveal'>
         <AppShell>
           <NavigationStage
+            enter={enter}
+            exit={exit}
             skeletonOf={({ pathname }) => <PageSkeleton path={pathname} />}
             withReload
           >

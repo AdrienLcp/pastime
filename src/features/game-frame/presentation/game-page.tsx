@@ -1,4 +1,5 @@
 import type React from 'react'
+import { ViewTransition } from 'react'
 
 import {
   useIsReloadingRouteData,
@@ -49,7 +50,18 @@ export const GamePage: React.FC = () => {
     case 'failed':
       return <PrintFailed game={data.game} />
     case 'ready':
-      return data.play((play) => <PlaySession key={data.playKey} play={play} />)
+      // A new puzzle tears the played sheet off (`sheet-torn`); arriving on
+      // the page, the stage's own transition plays instead.
+      return data.play((play) => (
+        <ViewTransition
+          default='none'
+          enter='sheet-under'
+          exit='sheet-torn'
+          key={data.playKey}
+        >
+          <PlaySession play={play} />
+        </ViewTransition>
+      ))
     default:
       return data satisfies never
   }

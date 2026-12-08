@@ -7,6 +7,7 @@ import {
   useCurrentPath
 } from '@/infrastructure/router/navigation'
 import { Link } from '@/presentation/components/link'
+import { opensFromPress } from '@/presentation/components/press-origin'
 import { i18n } from '@/presentation/i18n/i18n'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 import { RichText } from '@/presentation/i18n/rich-text'
@@ -52,7 +53,11 @@ export const Colophon: React.FC = () => {
           {translate('shell.colophon.source')}
         </Link>
       )}
-      <Link className='colophon-link' href={legalPathFor(locale)}>
+      <Link
+        className='colophon-link'
+        href={legalPathFor(locale)}
+        onPress={({ target }) => opensFromPress(target)}
+      >
         {translate('shell.colophon.legal')}
       </Link>
     </footer>

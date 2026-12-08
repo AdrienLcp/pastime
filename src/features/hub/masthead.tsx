@@ -3,6 +3,7 @@ import type React from 'react'
 import { settingsPathFor } from '@/infrastructure/router/navigation'
 import { SettingsIcon } from '@/presentation/components/icons'
 import { Link } from '@/presentation/components/link'
+import { opensFromPress } from '@/presentation/components/press-origin'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import './masthead.sass'
@@ -25,6 +26,7 @@ export const Masthead: React.FC = () => {
           aria-label={translate('hub.settings')}
           className='settings-link'
           href={settingsPathFor(locale)}
+          onPress={({ target }) => opensFromPress(target)}
         >
           <SettingsIcon aria-hidden='true' />
         </Link>

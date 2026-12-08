@@ -6,6 +6,7 @@ import { Link } from '@/presentation/components/link'
 import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import type { GameDefinition } from '../game-definition'
+import { Travelling } from './travelling'
 
 import './game-band.sass'
 
@@ -24,20 +25,24 @@ export const GameBand: React.FC<GameBandProps> = ({ children, game }) => {
   const { locale, translate } = useI18n()
 
   return (
-    <header className='game-band'>
-      <Link
-        aria-label={translate('common.backToGames')}
-        className='band-back'
-        href={hubPathFor(locale)}
-      >
-        <BackIcon aria-hidden='true' />
-        <span aria-hidden='true' className='band-back-label'>
-          {translate('common.games')}
-        </span>
-      </Link>
-      <h1 className='band-title'>{translate(game.name)}</h1>
-      <p className='band-rule'>{translate(game.rule)}</p>
-      <div className='band-end'>{children}</div>
-    </header>
+    <Travelling gameId={game.id} part='cover'>
+      <header className='game-band'>
+        <Link
+          aria-label={translate('common.backToGames')}
+          className='band-back'
+          href={hubPathFor(locale)}
+        >
+          <BackIcon aria-hidden='true' />
+          <span aria-hidden='true' className='band-back-label'>
+            {translate('common.games')}
+          </span>
+        </Link>
+        <Travelling gameId={game.id} part='name'>
+          <h1 className='band-title'>{translate(game.name)}</h1>
+        </Travelling>
+        <p className='band-rule'>{translate(game.rule)}</p>
+        <div className='band-end'>{children}</div>
+      </header>
+    </Travelling>
   )
 }
