@@ -512,9 +512,10 @@ gets no skeleton but the wait in words, `common.loading` in soft ink where the
 page will stand. Under a beat (`--transition-base`) nothing new shows:
 the page being left stays up and the press shows it pending (`data-pending`,
 set on a link by `AriaRouterProvider`, react-aria's `isPending` on a button,
-both drawn as pressed). Past it, the skeleton fades in over the page and the
-loaded page over the skeleton, in the same boxes (`fade-reveal` over
-`fade-leave`, `skeleton.view-transitions`).
+both drawn as pressed). Past it, the page fades out and the skeleton in once
+it is gone, then the skeleton out and the loaded page in, in the same boxes
+(`fade-leave` then `fade-reveal`, `skeleton.view-transitions`): never one
+picture over the other.
 A cold load fades the skeleton in a beat late on the bare page
 (`skeleton.after-a-beat`), then cross-fades into the app. A visually hidden
 `WaitingStatus` says the wait to a screen reader.

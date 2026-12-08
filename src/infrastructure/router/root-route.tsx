@@ -11,7 +11,13 @@ import {
   useState,
   ViewTransition
 } from 'react'
-import { matchPath, Outlet, ScrollRestoration, useLocation } from 'react-router'
+import {
+  matchPath,
+  Outlet,
+  ScrollRestoration,
+  useLocation,
+  useNavigation
+} from 'react-router'
 
 import { AppShell } from '@/presentation/app-shell'
 import { focusMain } from '@/presentation/components/main'
@@ -50,10 +56,13 @@ const isPageOffTheHub = (pathname: string): boolean =>
  * as a circle from the link pressed and closes back into it — its skeleton
  * too, which the page then fades in over rather than opening a second time.
  * Every other page cross-fades, a chapter's cover travelling on its own
- * (`Travelling`).
+ * (`Travelling`). How a page arrives is known from the press: this hook's
+ * slow navigation lands a moment after the stage's own, which would draw a
+ * skeleton off the hub with the hub's fade, over the page held for a circle.
  */
 const useStageMotion = (): { enter: string; exit: string } => {
   const { pathname } = useLocation()
+  const navigation = useNavigation()
   const slow = useSlowNavigation({ withReload: true })
   const [waitedFor, setWaitedFor] = useState<string | null>(null)
 
@@ -65,6 +74,7 @@ const useStageMotion = (): { enter: string; exit: string } => {
 
   const shown = slow?.pathname ?? pathname
   const isOffTheHub = isPageOffTheHub(shown)
+  const opensOffTheHub = isPageOffTheHub(navigation.location?.pathname ?? shown)
   const landsOnItsSkeleton = slow === null && waitedFor === pathname
 
   useLayoutEffect(() => {
@@ -73,7 +83,7 @@ const useStageMotion = (): { enter: string; exit: string } => {
 
   return {
     enter:
-      isOffTheHub && !landsOnItsSkeleton ? 'open-from-press' : 'fade-reveal',
+      opensOffTheHub && !landsOnItsSkeleton ? 'open-from-press' : 'fade-reveal',
     exit: isOffTheHub && slow === null ? 'close-to-press' : 'fade-leave'
   }
 }
