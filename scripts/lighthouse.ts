@@ -10,14 +10,28 @@ import {
   type RunningPreview,
   startPreviewServer
 } from './checks/preview-server.ts'
+import { exitOnHelp } from './operations/shell.ts'
+
+exitOnHelp(`pnpm lighthouse — audits every page on a phone and a desktop, light and
+dark, and fails unless each scores 100 in accessibility, best practices and
+SEO. Run it after pnpm build, before shipping a change a visitor sees.
+
+Usage: pnpm lighthouse [-h, --help]
+
+  LIGHTHOUSE_BASE_URL        audit that deployment instead of the built dist
+  LIGHTHOUSE_DEBUGGING_PORT  pin the browser's debugging port
+
+Needs pnpm build first (it serves dist with vite preview) and Chromium for
+Playwright. Writes its reports to lighthouse-reports/.
+Exits 0 when every page scores 100, 1 otherwise.`)
 
 /**
  * Every audited page, on a phone and on a desktop, in daylight and at night,
  * scores 100 in accessibility, best practices and SEO, or the run fails. No
  * performance score and no budget: simulated throttling swings them between
- * two runs of one build, and budgets were raised by hand about once a week. A
- * part that loads shows a loader instead. The three categories left score the
- * same on every run, so each page is measured once.
+ * two runs of one build, and a feature had to raise a budget by hand. A part
+ * that loads shows a loader instead. The three categories left score the same
+ * on every run, so each page is measured once.
  *
  * `LIGHTHOUSE_BASE_URL` audits a deployment; otherwise the built `dist` is
  * served by `vite preview`. `LIGHTHOUSE_DEBUGGING_PORT` pins the browser's
@@ -178,7 +192,7 @@ try {
     process.exitCode = 1
   } else {
     console.info(
-      '\nEvery page meets its scores, on both screens and in both themes.'
+      '\nEvery page scores 100 in accessibility, best practices and SEO, on both screens and in both themes.'
     )
   }
 } catch (error) {

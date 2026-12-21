@@ -14,20 +14,22 @@ errors met most often.
 
 ## Scripts
 
-Every operation is one command. `pnpm icons` and the font script answer
-`--help` and exit `2` on a bad option; the others take no `--help` (on
-`ship` it pushes). Exit codes: `0` done, `1` a step failed or the state was
-refused (the message says which).
+Every operation is one command; `--help` on any of them but `deps:upgrade`
+(a chain of pnpm commands, which runs anyway) says what it does,
+what it needs and how it exits. Exit codes: `0` done, `1` a step failed or
+the state was refused (the message says which), `2` a bad option;
+`ci:watch --no-wait` exits `3` on a run still going.
 
-| Command                                                     | What it is for, and when                                                                                         | Writes                       |
-| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| `pnpm ship`                                                 | Push `main` and follow the CI run that deploys it; to deploy                                                     | pushes `main`                |
-| `pnpm secrets:sync`                                         | The CI's Cloudflare secrets, from Bitwarden; for a new repository or a renewed token                             | GitHub repository secrets    |
-| `pnpm hosting:create`                                       | The Cloudflare Pages project and its domain; once, or to recreate them                                           | Cloudflare                   |
-| `pnpm deps:upgrade`                                         | Every dependency, pnpm and Biome's config to their latest; when updating them                                    | `package.json`, the lockfile |
-| `pnpm lighthouse`                                           | Accessibility, best practices and SEO at 100 on every page, after `pnpm build`; what CI gates                    | `lighthouse-reports/`        |
-| `pnpm icons [--dry-run]`                                    | The home-screen PNGs from `scripts/icons/*.svg`; after editing an icon SVG                                       | `public/icons/*.png`         |
-| `python scripts/add-tabular-figures.py <original> <output>` | The hand font with tabular figures, renamed Pastime Hand; only to regenerate it (steps in the script's `--help`) | the output `.woff2`          |
+| Command                                                     | What it is for, and when                                                                                         | Writes                              |
+| ----------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ----------------------------------- |
+| `pnpm ship`                                                 | Push `main` and follow the CI run that deploys it; to deploy                                                     | pushes `main`                       |
+| `pnpm ci:watch [<sha>]`                                     | The CI run of a commit, job by job, and the failing log when it is red; after a push, or to read a failure       | nothing                             |
+| `pnpm secrets:sync`                                         | The CI's Cloudflare secrets, from Bitwarden; for a new repository or a renewed token                             | GitHub repository secrets           |
+| `pnpm hosting:create`                                       | The Pages project, its domain and DNS record, whichever is missing; before the first deploy, or to check         | on Cloudflare, only what is missing |
+| `pnpm deps:upgrade`                                         | Every dependency, pnpm and Biome's config to their latest; when updating them                                    | `package.json`, the lockfile        |
+| `pnpm lighthouse`                                           | Accessibility, best practices and SEO at 100 on every page, after `pnpm build`; what CI gates                    | `lighthouse-reports/`               |
+| `pnpm icons [--dry-run]`                                    | The home-screen PNGs from `scripts/icons/*.svg`; after editing an icon SVG                                       | `public/icons/*.png`                |
+| `python scripts/add-tabular-figures.py <original> <output>` | The hand font with tabular figures, renamed Pastime Hand; only to regenerate it (steps in the script's `--help`) | the output `.woff2`                 |
 
 ## Where things live
 
