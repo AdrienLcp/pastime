@@ -26,6 +26,8 @@ fixes it; `node_modules` is not patched.
   good level. Read the one of the game being touched, never all of them.
 - `docs/architecture.md` — the shape every game follows, and why there is no
   server.
+- `docs/operations/README.md` — every operation script (ship, secrets, hosting,
+  icons, font…) and when to run it. Run the script rather than its steps.
 - `docs/ideas.md` — games that may come later. Not a backlog: adding one is
   Adrien's call.
 

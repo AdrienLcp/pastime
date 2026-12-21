@@ -20,6 +20,10 @@ already holds the figures:
 
 import sys
 
+if __name__ == "__main__" and ("-h" in sys.argv[1:] or "--help" in sys.argv[1:]):
+    print(__doc__)  # before the fontTools imports, so --help works before the venv exists
+    sys.exit(0)
+
 from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables import otTables
 from fontTools.ttLib.tables._g_l_y_f import Glyph, GlyphComponent
@@ -137,5 +141,6 @@ def main(source, target):
 
 if __name__ == "__main__":
     if len(sys.argv) != 3:
-        sys.exit("usage: add-tabular-figures.py <original.woff2> <output.woff2>")
+        print("usage: add-tabular-figures.py <original.woff2> <output.woff2>", file=sys.stderr)
+        sys.exit(2)
     main(sys.argv[1], sys.argv[2])
