@@ -74,6 +74,7 @@ engine decides each tap at once: the route against the board as one-at-a-time
 play leaves it, then the ride against the balls still on their way, over time
 (`color-dots-meeting.ts`). A tap carries the milliseconds since the previous
 one; without them (the solver, reduced motion) every earlier ball has landed.
+
 - Colour is never the only cue: each colour also has a symbol drawn inside
   its balls and rings.
 

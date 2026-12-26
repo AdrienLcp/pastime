@@ -11,8 +11,7 @@ const CHECKS_PER_STEP = 20
 
 /** How a ride ends: in the ring its route leads to, or popped `steps` along it. */
 export type ColorDotsRideEnd =
-  | { readonly kind: 'lands' }
-  | { readonly kind: 'pops'; readonly steps: number }
+  { readonly kind: 'lands' } | { readonly kind: 'pops'; readonly steps: number }
 
 /** A ball sent on its way at `startMs`, on the clock the taps keep. */
 export type ColorDotsRide = {

@@ -26,8 +26,7 @@ export type PlayStatus = 'lost' | 'paused' | 'playing' | 'won'
 
 /** What the hint button last produced: a step to show, or nothing to give. */
 export type ShownHint<Hint> =
-  | { readonly kind: 'step'; readonly hint: Hint }
-  | { readonly kind: 'none' }
+  { readonly kind: 'step'; readonly hint: Hint } | { readonly kind: 'none' }
 
 export type PlaySessionControls<State, Move, Hint> = {
   readonly board: State

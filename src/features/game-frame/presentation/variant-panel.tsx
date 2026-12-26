@@ -1,5 +1,10 @@
 import type React from 'react'
-import { Label, Radio, RadioGroup } from 'react-aria-components'
+import {
+  Label,
+  RadioButton,
+  RadioField,
+  RadioGroup
+} from 'react-aria-components'
 
 import { useIsReloadingRouteData } from '@/infrastructure/router/navigation'
 import { Button } from '@/presentation/components/button'
@@ -61,17 +66,18 @@ export const VariantPanel: React.FC<VariantPanelProps> = ({
         <Label className='choice-head'>{translate(game.variantChoice)}</Label>
         <div className='variant-options' data-wide={hasNotes || undefined}>
           {game.variants.map((each) => (
-            <Radio
+            <RadioField
               autoFocus={each.id === pickedId}
-              className='variant-option'
               key={each.id}
               value={each.id}
             >
-              <span>{translate(each.label)}</span>
-              {each.note !== undefined && (
-                <small className='variant-note'>{translate(each.note)}</small>
-              )}
-            </Radio>
+              <RadioButton className='variant-option'>
+                <span>{translate(each.label)}</span>
+                {each.note !== undefined && (
+                  <small className='variant-note'>{translate(each.note)}</small>
+                )}
+              </RadioButton>
+            </RadioField>
           ))}
         </div>
       </RadioGroup>

@@ -127,6 +127,7 @@ common case — is the same booklet under a lamp: ink-black paper, chalky
 off-white lines, the inks kept, a shade deeper, still AA.
 
 **Key characteristics:**
+
 - Flat process inks per chapter; everything printed on them is near-black.
 - Square print: borders, rules and frames; corners only on cards and the stamp.
 - Archivo's width axis does the hierarchy: wide masthead, condensed titles.

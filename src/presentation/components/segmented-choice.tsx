@@ -1,4 +1,9 @@
-import { Label, Radio, RadioGroup } from 'react-aria-components'
+import {
+  Label,
+  RadioButton,
+  RadioField,
+  RadioGroup
+} from 'react-aria-components'
 
 import './segmented-choice.sass'
 
@@ -28,13 +33,9 @@ export const SegmentedChoice = <Value extends string>({
     <Label className='segmented-label'>{label}</Label>
     <div className='segmented-options'>
       {options.map((option) => (
-        <Radio
-          className='segmented-option'
-          key={option.value}
-          value={option.value}
-        >
-          {option.label}
-        </Radio>
+        <RadioField key={option.value} value={option.value}>
+          <RadioButton className='segmented-option'>{option.label}</RadioButton>
+        </RadioField>
       ))}
     </div>
   </RadioGroup>

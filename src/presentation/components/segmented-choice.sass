@@ -23,11 +23,13 @@
       background: var(--rule)
       border: var(--print-line)
 
+      > *
+        flex: 1 0 auto
+
     .segmented-option
       @include typography.control
       display: grid
       place-items: center
-      flex: 1 0 auto
       min-height: var(--target)
       padding-inline: var(--space-s)
       background: var(--paper)

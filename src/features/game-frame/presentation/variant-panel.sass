@@ -33,6 +33,11 @@
       &[data-wide]
         grid-template-columns: minmax(0, 1fr)
 
+      // Each option fills its row, however tall its neighbour is.
+      > *
+        display: grid
+        grid-template-columns: minmax(0, 1fr)
+
     // Relative, so react-aria's hidden input stays inside the scrolling panel
     // instead of stretching the page.
     .variant-option

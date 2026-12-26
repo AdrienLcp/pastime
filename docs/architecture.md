@@ -98,7 +98,6 @@ installed app may still hold, redirects to the game. Every wait on a page's
 chunk or its loader past a beat shows that page's skeleton (DESIGN.md,
 _Waits_).
 
-
 A puzzle is `(game, variant, seed)`: a new level's seed is 32 random bits,
 kept in the save so a resumed game prints the same board.
 

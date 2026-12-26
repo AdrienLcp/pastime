@@ -1,6 +1,5 @@
 import type React from 'react'
-
-import { Switch } from './switch'
+import { SwitchButton, SwitchField } from 'react-aria-components'
 
 import './setting-switch.sass'
 
@@ -19,13 +18,15 @@ export const SettingSwitch: React.FC<SettingSwitchProps> = ({
   onChange,
   prose
 }) => (
-  <Switch className='setting-switch' isSelected={isOn} onChange={onChange}>
-    <span className='switch-text'>
-      <span className='switch-label'>{label}</span>
-      <span className='switch-prose'>{prose}</span>
-    </span>
-    <span aria-hidden='true' className='switch-track'>
-      <span className='switch-knob' />
-    </span>
-  </Switch>
+  <SwitchField isSelected={isOn} onChange={onChange}>
+    <SwitchButton className='setting-switch'>
+      <span className='switch-text'>
+        <span className='switch-label'>{label}</span>
+        <span className='switch-prose'>{prose}</span>
+      </span>
+      <span aria-hidden='true' className='switch-track'>
+        <span className='switch-knob' />
+      </span>
+    </SwitchButton>
+  </SwitchField>
 )
