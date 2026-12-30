@@ -12,7 +12,7 @@ export const PUBLISHER = {
   name: 'Adrien Lacourpaille'
 } as const
 
-/** The static files are served by Cloudflare Pages. */
+/** The static files are served by Cloudflare Workers. */
 export const HOST = {
   addressLines: ['101 Townsend St', 'San Francisco, CA 94107', 'USA'],
   name: 'Cloudflare, Inc.'

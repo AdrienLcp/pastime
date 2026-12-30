@@ -2,7 +2,7 @@
 
 The CI workflow (`.github/workflows/ci.yml`) runs on every push to `main`:
 lint, spelling, build, tests, then Lighthouse on the built site; when all
-pass, its _Deploy_ step uploads `dist/` to the Pages project `pastime`. A newer
+pass, its _Deploy_ step uploads `dist/` to the Worker `pastime`. A newer
 push cancels the run of the one before. Shipping is pushing; nothing is built
 or deployed from this machine.
 

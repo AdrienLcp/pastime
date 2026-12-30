@@ -33,7 +33,7 @@ fixes it; `node_modules` is not patched.
 
 ## Rules that matter most
 
-1. **Zero running cost, no server.** Static files on Cloudflare Pages; every
+1. **Zero running cost, no server.** Static files on Cloudflare Workers; every
    save, statistic and setting lives on the device.
 2. **Every level is solvable.** A generated puzzle is checked by the game's
    solver before it is shown; a dealt solitaire game is winnable. A level that

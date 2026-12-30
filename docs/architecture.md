@@ -4,12 +4,9 @@
 
 Everything a game needs is computed on the device: levels are generated from a
 random seed, saves and statistics sit in local storage. The app is static files on
-Cloudflare Pages (free: unlimited requests and bandwidth, 500 deploys a month),
-served at `pastime.adrienlcp.com`, deployed from `main` by GitHub Actions — the
-same flow as the portfolio and Séance's public demo (skill `cloudflare-pages`).
-The Pages project is `pastime`, its own host `pastime-2e1.pages.dev` (kept out
-of search engines by `public/_headers`); the custom domain is a proxied CNAME
-to it. Unknown paths answer 200 with the app, which shows its not-found page.
+Cloudflare Workers (requests to static assets are free and unlimited), served at
+`pastime.adrienlcp.com`, deployed from `main` by GitHub Actions. The Worker holds
+no code: `cloudflare.config.ts` names it and its domain. Unknown paths answer 200 with the app, which shows its not-found page.
 
 ## Layout
 

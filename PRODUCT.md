@@ -39,7 +39,7 @@ player and the board.
 
 ## Capabilities and Constraints
 
-- Static files on Cloudflare Pages, zero running cost, no server; every save,
+- Static files on Cloudflare Workers, zero running cost, no server; every save,
   statistic and setting lives on the device.
 - One engine per game, pure and tested, apart from its screen. Adding a game
   never touches another game's folder; the hub reads a registry.

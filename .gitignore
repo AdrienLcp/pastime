@@ -2,6 +2,7 @@
 **/dist
 **/dev-dist
 **/node_modules
+.cloudflare
 
 *.tsbuildinfo
 lighthouse-reports/
