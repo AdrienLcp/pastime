@@ -6,7 +6,7 @@ import { Button } from '@/presentation/components/button'
 import { Link } from '@/presentation/components/link'
 import { Main } from '@/presentation/components/main'
 import { DocumentTitle } from '@/presentation/head/document-title'
-import { useI18n, useTranslate } from '@/presentation/i18n/i18n-provider'
+import { useI18n } from '@/presentation/i18n/i18n-provider'
 
 import { hubPathFor, useCurrentPath, useRouteFailure } from './navigation'
 
@@ -18,7 +18,7 @@ import './route-error.sass'
  * full page load, which is also what clears a half-broken state.
  */
 export const ErrorScreen: React.FC = () => {
-  const translate = useTranslate()
+  const { locale, translate } = useI18n()
   const reason = useRouteFailure()
 
   return (
@@ -30,7 +30,10 @@ export const ErrorScreen: React.FC = () => {
         <p>
           {translate('crash.reason')} <code>{reason}</code>
         </p>
-        <Button onPress={reloadPage}>{translate('crash.reload')}</Button>
+        <Button onPress={reloadPage} variant='ink'>
+          {translate('crash.reload')}
+        </Button>
+        <Link href={hubPathFor(locale)}>{translate('notFound.toHub')}</Link>
       </Main>
     </AppShell>
   )
